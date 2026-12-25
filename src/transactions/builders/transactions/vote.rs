@@ -36,8 +36,8 @@ pub fn build_vote(
 
     transaction = transaction.sign_schnorr(passphrase)?;
 
-    if let Some(pass) = second_passphrase {
-        transaction = transaction.second_sign_schnorr(pass)?;
+    if let Some(p) = second_passphrase {
+        transaction = transaction.second_sign_schnorr(p)?;
     }
 
     Ok(transaction)
@@ -50,7 +50,7 @@ mod test {
     #[test]
     fn vote_schnorr() {
         let votes = vec![
-            "+03b12f993c9b0c6b7d6b5d4c2a3f8f2d8d4a7b6c5e4f3a2b1c0d9e8f7a6b5c4d3".to_string()
+            "+02800fe25c005535be15f1a092aba211b69095f0a782224d71a541c14f3a186ef1".to_string()
         ];
 
         let tx = build_vote(

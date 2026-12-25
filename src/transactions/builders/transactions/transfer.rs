@@ -31,10 +31,9 @@ pub fn build_transfer(
     transaction.hash(passphrase)?;
 
     transaction = transaction.sign_schnorr(passphrase)?;
-    
-    if let Some(passphrase) = second_passphrase {
-        log::debug!("Second sign applied.");
-        transaction = transaction.second_sign_schnorr(passphrase)?;
+
+    if let Some(p) = second_passphrase {
+        transaction = transaction.second_sign_schnorr(p)?;
     }
 
     transaction.id = Some(transaction.get_id()?);
@@ -71,7 +70,7 @@ pub fn build_second_signature_registration(
     transaction.hash(passphrase)?;
 
     transaction = transaction.sign_schnorr(passphrase)?;
-    
+
     transaction.id = Some(transaction.get_id()?);
 
     Ok(transaction)
