@@ -12,18 +12,19 @@ path = "src/lib.rs"
 
 [dependencies]
 bs58 = { version = "0.5.1", features = ["check"] }
+# https://docs.rs/crate/secp256k1/0.33.1/source/CHANGELOG.md
 secp256k1 = { version = "0.33.1", default-features = false, features = ["rand", "alloc"] }
-sha2 = "0.11.0"
+sha2 = "0.11"
 anyhow = "1"
 serde = "1"
 serde_json = "1"
 serde_derive = "1"
-lazy_static = "1.5.0"
-chrono = "0.4.44"
-hex = "0.4.2"
+lazy_static = "1.5"
+chrono = "0.4"
+hex = "0.4"
 ripemd = "0.2.0"
-byteorder = "1.5.0"
-log = "0.4.29"
+byteorder = "1.5.1"
+log = "0.4"
 rand = { version = "0.9.5", default-features = false, features = ["thread_rng"] }
 
 crypto-bigint = "0.6.1"
