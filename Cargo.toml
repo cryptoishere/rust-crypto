@@ -12,19 +12,43 @@ path = "src/lib.rs"
 
 [dependencies]
 bs58 = { version = "0.5.1", features = ["check"] }
-# https://docs.rs/crate/secp256k1/0.33.1/source/CHANGELOG.md
-secp256k1 = { version = "0.33.1", default-features = false, features = ["rand", "alloc"] }
-sha2 = "0.11"
-anyhow = "1"
-serde = "1"
-serde_json = "1"
-serde_derive = "1"
-lazy_static = "1.5"
-chrono = "0.4"
-hex = "0.4"
-ripemd = "0.2.0"
-byteorder = "1.5.1"
-log = "0.4"
-rand = { version = "0.9.5", default-features = false, features = ["thread_rng"] }
+secp256k1 = { version = "0.33.1", default-features = false, features = ["rand", "alloc"], optional = true }
+sha2 = { version = "0.11", optional = true }
+anyhow = { version = "1", optional = true }
+serde = { version = "1", optional = true }
+serde_json = { version = "1", optional = true }
+serde_derive = { version = "1", optional = true }
+lazy_static = { version = "1.5", optional = true }
+chrono = { version = "0.4", optional = true }
+hex = { version = "0.4", optional = true }
+ripemd = { version = "0.2.0", optional = true }
+byteorder = { version = "1.5.1", optional = true }
+log = { version = "0.4", optional = true }
+rand = { version = "0.9.5", default-features = false, features = ["thread_rng"], optional = true }
+crypto-bigint = { version = "0.6.1", optional = true }
 
-crypto-bigint = "0.6.1"
+[features]
+default = ["core", "address"]
+
+# Full crypto functionality
+core = [
+    "dep:secp256k1",
+    "dep:sha2",
+    "dep:anyhow",
+    "dep:serde",
+    "dep:serde_json",
+    "dep:serde_derive",
+    "dep:lazy_static",
+    "dep:chrono",
+    "dep:hex",
+    "dep:ripemd",
+    "dep:byteorder",
+    "dep:log",
+    "dep:rand",
+    "dep:crypto-bigint",
+]
+
+# Address-only functionality
+address = [
+
+]

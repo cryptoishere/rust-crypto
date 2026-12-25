@@ -1,10 +1,19 @@
+#[cfg(feature = "address")]
 pub mod address;
+#[cfg(feature = "core")]
 pub mod networks;
+#[cfg(feature = "core")]
 pub mod transaction_types;
+#[cfg(feature = "core")]
 pub mod groups;
+#[cfg(feature = "core")]
 pub mod assets;
+#[cfg(feature = "core")]
 pub mod htlc;
 
+#[cfg(feature = "core")]
 pub use self::networks::Network;
+#[cfg(feature = "core")]
 pub use self::transaction_types::TransactionType;
+#[cfg(feature = "core")]
 pub use self::groups::TypeGroup;
