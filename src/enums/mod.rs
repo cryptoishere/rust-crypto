@@ -1,3 +1,4 @@
+pub mod address;
 pub mod networks;
 pub mod transaction_types;
 pub mod groups;

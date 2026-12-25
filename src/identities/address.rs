@@ -39,27 +39,6 @@ pub fn from_public_key(public_key: &PublicKey, network_version: Option<u8>) -> R
         .into_string())
 }
 
-pub fn validate(address: &str, network_version: Option<u8>) -> Result<bool> {
-    let network_version = match network_version {
-        Some(network_version) => network_version,
-        None => configuration::network::get().version(),
-    };
-
-    let bytes = bs58::decode(address)
-        .with_alphabet(bs58::Alphabet::BITCOIN)
-        .with_check(None)
-        .into_vec()?;
-
-    match bytes.first() {
-        Some(byte) => {
-            Ok(*byte == network_version)
-        }
-        None => {
-            Ok(false)
-        }
-    }
-}
-
 #[cfg(test)]
 mod test {
     use super::*;

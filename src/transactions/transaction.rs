@@ -9,7 +9,7 @@ use sha2::{Digest, Sha256};
 use crate::enums::assets::Asset;
 use crate::enums::{TypeGroup, TransactionType};
 use crate::identities::{private_key, public_key};
-use crate::utils::core::string_u64;
+use crate::utils::core::visitor::string_u64;
 
 /// One block of the v3 second-signature section (`SPEC-PQ-V3.md` §4.3): `algorithm` 0 = secp256k1 Schnorr, 1 = ML-DSA-44.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
